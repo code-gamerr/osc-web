@@ -49,7 +49,7 @@ export default function Slide7BuildDays({ onNextSlide }: Slide7BuildDaysProps) {
       className="slide noise flex flex-col items-center justify-center relative px-10 py-8"
       style={{ background: "var(--void)" }}
     >
-      <div className="absolute top-6 left-8 section-num">OSC // 07</div>
+      <div className="absolute top-6 left-8 section-num">OSC // 06</div>
 
       <motion.div
         initial={{ opacity: 0, y: 20 }}

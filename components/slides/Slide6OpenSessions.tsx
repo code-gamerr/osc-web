@@ -45,7 +45,7 @@ export default function Slide6OpenSessions() {
       className="slide noise flex flex-col items-center justify-start relative px-10 pt-12 pb-8"
       style={{ background: "var(--void)" }}
     >
-      <div className="absolute top-6 left-8 section-num">OSC // 06</div>
+      <div className="absolute top-6 left-8 section-num">OSC // 05</div>
 
       {/* Badge */}
       <motion.div

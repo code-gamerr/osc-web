@@ -5,27 +5,23 @@ import { motion, useMotionValue, useSpring } from "framer-motion";
 import Slide1Hero from "@/components/slides/Slide1Hero";
 import Slide2Reality from "@/components/slides/Slide2Reality";
 import Slide3Path from "@/components/slides/Slide3Path";
-import Slide4Gateway from "@/components/slides/Slide4Gateway";
 import Slide5Pipeline from "@/components/slides/Slide5Pipeline";
 import Slide6OpenSessions from "@/components/slides/Slide6OpenSessions";
 import Slide7BuildDays from "@/components/slides/Slide7BuildDays";
 import Slide8Ecosystem from "@/components/slides/Slide8Ecosystem";
 import Slide9WhoAmI from "@/components/slides/Slide9WhoAmI";
 import Slide10Team from "@/components/slides/Slide10Team";
-import Slide11Outro from "@/components/slides/Slide11Outro";
 
 const SLIDES = [
   { id: 1, label: "Hook", component: Slide1Hero },
   { id: 2, label: "Reality", component: Slide2Reality },
   { id: 3, label: "Path", component: Slide3Path },
-  { id: 4, label: "Gateway", component: Slide4Gateway },
   { id: 5, label: "Pipeline", component: Slide5Pipeline },
   { id: 6, label: "Sessions", component: Slide6OpenSessions },
   { id: 7, label: "Build Days", component: Slide7BuildDays },
   { id: 8, label: "Ecosystem", component: Slide8Ecosystem },
   { id: 9, label: "whoami", component: Slide9WhoAmI },
   { id: 10, label: "Team", component: Slide10Team },
-  { id: 11, label: "Exit", component: Slide11Outro },
 ];
 
 export default function HomePage() {

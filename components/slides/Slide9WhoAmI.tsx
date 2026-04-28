@@ -33,7 +33,7 @@ export default function Slide9WhoAmI() {
       className="slide noise flex items-center justify-center relative"
       style={{ background: "var(--void)" }}
     >
-      <div className="absolute top-6 left-8 section-num">OSC // 09</div>
+      <div className="absolute top-6 left-8 section-num">OSC // 08</div>
 
       {/* Background grid */}
       <div className="absolute inset-0 grid-bg opacity-50 pointer-events-none" />

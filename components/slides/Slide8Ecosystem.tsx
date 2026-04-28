@@ -69,7 +69,7 @@ export default function Slide8Ecosystem() {
       className="slide noise relative flex items-center justify-start"
       style={{ background: "var(--void)" }}
     >
-      <div className="absolute top-6 left-8 section-num">OSC // 08</div>
+      <div className="absolute top-6 left-8 section-num">OSC // 07</div>
 
       {/* Radial background */}
       <div

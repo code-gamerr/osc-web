@@ -47,15 +47,40 @@ const team = [
   },
 ];
 
+const shadowTeam = [
+  {
+    role: "Vice President",
+    name: "Yash Virulkar",
+    color: "var(--blue)",
+    tags: ["Operations backup", "Planning support", "Stakeholder alignment"],
+    bio: "Yash backs the Vice President track with operational support, planning, and alignment so leadership coverage stays strong across meetings and decisions.",
+  },
+  {
+    role: "Training Head",
+    name: "Arnav Singh",
+    color: "#a78bfa",
+    tags: ["Session support", "Skill tracks", "Peer learning"],
+    bio: "Arnav supports the Training Head by helping run sessions, reinforcing skill tracks, and keeping peer-learning momentum for members at every level.",
+  },
+  {
+    role: "Repo Maintainer",
+    name: "Bhumi N Deshpande",
+    color: "#f59e0b",
+    tags: ["Repo hygiene", "Contribution flow", "Docs & reviews"],
+    bio: "Bhumi assists repository maintenance—structure, documentation, and contribution flow—so issues and PRs stay clear and merges stay smooth.",
+  },
+];
+
 export default function Slide10Team() {
   const [hovered, setHovered] = useState<number | null>(null);
+  const [hoveredShadow, setHoveredShadow] = useState<number | null>(null);
 
   return (
     <div
       className="slide noise flex flex-col items-center justify-center relative px-10 py-8"
       style={{ background: "var(--void)" }}
     >
-      <div className="absolute top-6 left-8 section-num">OSC // 10</div>
+      <div className="absolute top-6 left-8 section-num">OSC // 09</div>
 
       {/* Header */}
       <motion.div
@@ -229,6 +254,172 @@ export default function Slide10Team() {
                 height: "2px",
                 background: `linear-gradient(90deg, transparent, ${member.color}, transparent)`,
                 opacity: hovered === i ? 0.6 : 0,
+                transition: "opacity 0.3s",
+              }}
+            />
+          </motion.div>
+        ))}
+      </div>
+
+      {/* Shadow team */}
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, delay: 0.15 }}
+        className="text-center mt-12 mb-6"
+      >
+        <div className="bento-tag mb-3">SHADOW MEMBERS</div>
+        <p
+          style={{
+            fontSize: "13px",
+            color: "var(--slate)",
+            fontFamily: "JetBrains Mono",
+            maxWidth: "520px",
+            margin: "0 auto",
+            lineHeight: 1.5,
+          }}
+        >
+          Core-role backups who extend capacity across VP, training, and repository stewardship.
+        </p>
+      </motion.div>
+
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+          gap: "14px",
+          width: "100%",
+          maxWidth: "1080px",
+        }}
+      >
+        {shadowTeam.map((member, i) => (
+          <motion.div
+            key={`shadow-${i}`}
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.45 + i * 0.08 }}
+            className="profile-card"
+            style={{
+              padding: "20px 18px",
+              cursor: "none",
+              borderColor:
+                hoveredShadow === i ? `${member.color}30` : "var(--glass-border)",
+              minHeight: "260px",
+            }}
+            onMouseEnter={() => setHoveredShadow(i)}
+            onMouseLeave={() => setHoveredShadow(null)}
+          >
+            <div
+              style={{
+                width: "54px",
+                height: "54px",
+                borderRadius: "12px",
+                background: `${member.color}15`,
+                border: `1px solid ${member.color}30`,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                marginBottom: "14px",
+                position: "relative",
+                overflow: "hidden",
+              }}
+            >
+              <div
+                style={{
+                  position: "absolute",
+                  inset: 0,
+                  background: `linear-gradient(135deg, ${member.color}10, transparent, ${member.color}05)`,
+                }}
+              />
+              <span
+                style={{
+                  fontFamily: "JetBrains Mono",
+                  fontSize: "16px",
+                  fontWeight: 700,
+                  color: member.color,
+                  zIndex: 1,
+                }}
+              >
+                {member.name
+                  .split(" ")
+                  .slice(0, 2)
+                  .map((part) => part.charAt(0))
+                  .join("")}
+              </span>
+            </div>
+
+            <div
+              style={{
+                fontFamily: "JetBrains Mono",
+                fontSize: "10px",
+                color: member.color,
+                letterSpacing: "0.12em",
+                textTransform: "uppercase",
+                marginBottom: "6px",
+              }}
+            >
+              {member.role}
+              <span style={{ opacity: 0.55, marginLeft: "6px" }}>· shadow</span>
+            </div>
+            <div
+              style={{
+                fontSize: "clamp(20px, 1.6vw, 24px)",
+                fontWeight: 700,
+                color: "#fff",
+                marginBottom: "14px",
+                lineHeight: 1.2,
+                letterSpacing: "-0.01em",
+              }}
+            >
+              {member.name}
+            </div>
+
+            <div style={{ display: "flex", flexDirection: "column", gap: "5px", marginBottom: "12px" }}>
+              {member.tags.map((tag, j) => (
+                <div
+                  key={j}
+                  style={{
+                    fontFamily: "JetBrains Mono",
+                    fontSize: "10px",
+                    color: "rgba(255,255,255,0.62)",
+                    background: "rgba(255,255,255,0.03)",
+                    border: "1px solid rgba(255,255,255,0.06)",
+                    padding: "4px 8px",
+                    borderRadius: "3px",
+                    letterSpacing: "0.04em",
+                  }}
+                >
+                  {tag}
+                </div>
+              ))}
+            </div>
+
+            <motion.div
+              animate={{ opacity: hoveredShadow === i ? 1 : 0, height: hoveredShadow === i ? "auto" : 0 }}
+              transition={{ duration: 0.2 }}
+              style={{ overflow: "hidden" }}
+            >
+              <p
+                style={{
+                  fontSize: "12px",
+                  color: "rgba(255,255,255,0.56)",
+                  lineHeight: 1.55,
+                  marginBottom: "8px",
+                }}
+              >
+                {member.bio}
+              </p>
+            </motion.div>
+
+            <div
+              style={{
+                position: "absolute",
+                bottom: 0,
+                left: 0,
+                right: 0,
+                height: "2px",
+                background: `linear-gradient(90deg, transparent, ${member.color}, transparent)`,
+                opacity: hoveredShadow === i ? 0.6 : 0,
                 transition: "opacity 0.3s",
               }}
             />

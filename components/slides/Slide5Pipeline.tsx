@@ -33,7 +33,7 @@ export default function Slide5Pipeline() {
       className="slide noise grid-bg flex flex-col items-center justify-center relative"
       style={{ background: "var(--void)" }}
     >
-      <div className="absolute top-6 left-8 section-num">OSC // 05</div>
+      <div className="absolute top-6 left-8 section-num">OSC // 04</div>
 
       <motion.div
         initial={{ opacity: 0, y: 20 }}
