@@ -11,6 +11,7 @@ import Slide7BuildDays from "@/components/slides/Slide7BuildDays";
 import Slide8Ecosystem from "@/components/slides/Slide8Ecosystem";
 import Slide9WhoAmI from "@/components/slides/Slide9WhoAmI";
 import Slide10Team from "@/components/slides/Slide10Team";
+import Slide11ShadowTeam from "@/components/slides/Slide11ShadowTeam";
 
 const SLIDES = [
   { id: 1, label: "Hook", component: Slide1Hero },
@@ -22,6 +23,7 @@ const SLIDES = [
   { id: 8, label: "Ecosystem", component: Slide8Ecosystem },
   { id: 9, label: "whoami", component: Slide9WhoAmI },
   { id: 10, label: "Team", component: Slide10Team },
+  { id: 11, label: "Shadow", component: Slide11ShadowTeam },
 ];
 
 export default function HomePage() {
