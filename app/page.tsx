@@ -91,7 +91,13 @@ export default function HomePage() {
     const onStart = (e: TouchEvent) => { startX = e.touches[0].clientX; };
     const onEnd = (e: TouchEvent) => {
       const diff = startX - e.changedTouches[0].clientX;
-      if (Math.abs(diff) > 50) diff > 0 ? goTo(current + 1) : goTo(current - 1);
+      if (Math.abs(diff) > 50) {
+        if (diff > 0) {
+          goTo(current + 1);
+        } else {
+          goTo(current - 1);
+        }
+      }
     };
     window.addEventListener("touchstart", onStart);
     window.addEventListener("touchend", onEnd);

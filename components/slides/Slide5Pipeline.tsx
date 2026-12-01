@@ -104,7 +104,6 @@ export default function Slide5Pipeline() {
           {edges.map((e, i) => {
             const f = getPos(e.from, W, H);
             const t = getPos(e.to, W, H);
-            const fromNode = nodes.find((n) => n.id === e.from)!;
             const isBlue = e.from === "engine2";
             const color = isBlue ? "rgba(88,166,255,0.4)" : "rgba(57,211,83,0.4)";
             const marker = isBlue ? "arrow-blue" : "arrow-green";

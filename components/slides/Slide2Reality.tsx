@@ -2,8 +2,8 @@
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 
-const heatData = Array.from({ length: 52 }, (_, week) =>
-  Array.from({ length: 7 }, (_, day) => {
+const heatData = Array.from({ length: 52 }, (_weekItem, week) =>
+  Array.from({ length: 7 }, () => {
     const level = Math.random();
     if (week < 20) return Math.floor(level * 1.5);
     if (week < 35) return Math.floor(level * 3);
@@ -128,7 +128,7 @@ export default function Slide2Reality() {
             }}
           >
             Most students are building the same weather apps. Your resume looks
-            like a template. <span style={{ color: "rgba(255,255,255,0.3)" }}>// not for long</span>
+            like a template. <span style={{ color: "rgba(255,255,255,0.3)" }}>{'//'} not for long</span>
           </motion.p>
         </motion.div>
       </div>

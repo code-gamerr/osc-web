@@ -1,6 +1,6 @@
 "use client";
-import { motion, useMotionValue, useTransform, useSpring } from "framer-motion";
-import { useRef, useEffect, useState } from "react";
+import { motion, useMotionValue, useTransform, useSpring, type MotionValue } from "framer-motion";
+import { useRef, useEffect } from "react";
 
 const communities = [
   {
@@ -43,6 +43,93 @@ const communities = [
 const connections = [
   [0, 4], [1, 3], [2, 4], [3, 1], [4, 0],
 ];
+
+interface CommunityNodeProps {
+  community: typeof communities[0];
+  index: number;
+  smoothX: MotionValue<number>;
+  smoothY: MotionValue<number>;
+}
+
+function CommunityNode({ community: c, index: i, smoothX, smoothY }: CommunityNodeProps) {
+  const offsetX = useTransform(smoothX, [0, 1], [-10 * c.depth, 10 * c.depth]);
+  const offsetY = useTransform(smoothY, [0, 1], [-8 * c.depth, 8 * c.depth]);
+
+  return (
+    <motion.div
+      style={{
+        position: "absolute",
+        left: `${c.x}%`,
+        top: `${c.y}%`,
+        x: offsetX,
+        y: offsetY,
+        transform: "translate(-50%, -50%)",
+      }}
+      initial={{ opacity: 0, scale: 0 }}
+      whileInView={{ opacity: 1, scale: 1 }}
+      transition={{ duration: 0.5, delay: 0.3 + i * 0.12, type: "spring" }}
+      whileHover={{ scale: 1.08, zIndex: 20 }}
+    >
+      <motion.div
+        style={{
+          position: "absolute",
+          inset: "-16px",
+          borderRadius: "50%",
+          border: `1px solid ${c.color}30`,
+        }}
+        animate={{ scale: [1, 1.3, 1], opacity: [0.5, 0, 0.5] }}
+        transition={{ duration: 3, repeat: Infinity, delay: i * 0.5 }}
+      />
+
+      <div
+        style={{
+          background: "rgba(13, 17, 23, 0.9)",
+          border: `1px solid ${c.color}40`,
+          borderRadius: "12px",
+          padding: "16px 20px",
+          width: "160px",
+          backdropFilter: "blur(12px)",
+          boxShadow: `0 0 30px ${c.color}20`,
+          cursor: "none",
+        }}
+      >
+        <div
+          style={{
+            width: "36px",
+            height: "36px",
+            borderRadius: "8px",
+            background: `${c.color}20`,
+            border: `1px solid ${c.color}40`,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            marginBottom: "10px",
+            fontFamily: "JetBrains Mono",
+            fontWeight: 700,
+            fontSize: "10px",
+            color: c.color,
+          }}
+        >
+          {c.short}
+        </div>
+        <div
+          style={{
+            fontSize: "12px",
+            fontWeight: 600,
+            color: "#fff",
+            marginBottom: "6px",
+            lineHeight: 1.3,
+          }}
+        >
+          {c.name}
+        </div>
+        <div style={{ fontSize: "10px", color: "rgba(255,255,255,0.4)", lineHeight: 1.5 }}>
+          {c.desc}
+        </div>
+      </div>
+    </motion.div>
+  );
+}
 
 export default function Slide8Ecosystem() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -191,88 +278,9 @@ export default function Slide8Ecosystem() {
         </svg>
 
         {/* Community nodes */}
-        {communities.map((c, i) => {
-          const offsetX = useTransform(smoothX, [0, 1], [-10 * c.depth, 10 * c.depth]);
-          const offsetY = useTransform(smoothY, [0, 1], [-8 * c.depth, 8 * c.depth]);
-
-          return (
-            <motion.div
-              key={i}
-              style={{
-                position: "absolute",
-                left: `${c.x}%`,
-                top: `${c.y}%`,
-                x: offsetX,
-                y: offsetY,
-                transform: "translate(-50%, -50%)",
-              }}
-              initial={{ opacity: 0, scale: 0 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5, delay: 0.3 + i * 0.12, type: "spring" }}
-              whileHover={{ scale: 1.08, zIndex: 20 }}
-            >
-              {/* Pulse ring */}
-              <motion.div
-                style={{
-                  position: "absolute",
-                  inset: "-16px",
-                  borderRadius: "50%",
-                  border: `1px solid ${c.color}30`,
-                }}
-                animate={{ scale: [1, 1.3, 1], opacity: [0.5, 0, 0.5] }}
-                transition={{ duration: 3, repeat: Infinity, delay: i * 0.5 }}
-              />
-
-              {/* Card */}
-              <div
-                style={{
-                  background: "rgba(13, 17, 23, 0.9)",
-                  border: `1px solid ${c.color}40`,
-                  borderRadius: "12px",
-                  padding: "16px 20px",
-                  width: "160px",
-                  backdropFilter: "blur(12px)",
-                  boxShadow: `0 0 30px ${c.color}20`,
-                  cursor: "none",
-                }}
-              >
-                <div
-                  style={{
-                    width: "36px",
-                    height: "36px",
-                    borderRadius: "8px",
-                    background: `${c.color}20`,
-                    border: `1px solid ${c.color}40`,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    marginBottom: "10px",
-                    fontFamily: "JetBrains Mono",
-                    fontWeight: 700,
-                    fontSize: "10px",
-                    color: c.color,
-                  }}
-                >
-                  {c.short}
-                </div>
-                <div
-                  style={{
-                    fontSize: "12px",
-                    fontWeight: 600,
-                    color: "#fff",
-                    marginBottom: "6px",
-                    lineHeight: 1.3,
-                  }}
-                >
-                  {c.name}
-                </div>
-                <div style={{ fontSize: "10px", color: "rgba(255,255,255,0.4)", lineHeight: 1.5 }}>
-                  {c.desc}
-                </div>
-              </div>
-            </motion.div>
-          );
-        })}
+        {communities.map((c, i) => (
+          <CommunityNode key={i} community={c} index={i} smoothX={smoothX} smoothY={smoothY} />
+        ))}
       </div>
     </div>
   );

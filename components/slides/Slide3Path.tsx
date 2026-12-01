@@ -211,7 +211,7 @@ export default function Slide3Path() {
                   color: "rgba(255,255,255,0.5)",
                 }}
               >
-                <span style={{ color: card.accent }}>// target: </span>
+                <span style={{ color: card.accent }}>{'//'} target: </span>
                 {card.target}
               </div>
             </div>
