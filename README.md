@@ -116,9 +116,11 @@ npm run lint
 
 This project includes comprehensive test coverage:
 
-- **Unit Tests** — 25+ tests for slide components and navigation logic using Vitest and Testing Library
-- **E2E Tests** — 20+ Playwright tests for user interactions, keyboard navigation, and responsive behavior
+- **Unit Tests** — 42 tests for slide components and navigation logic using Vitest and Testing Library (runs in CI)
+- **E2E Tests** — 23 Playwright tests for user interactions, keyboard navigation, and responsive behavior (run locally before merging)
 - **Security Scans** — npm audit, Gitleaks, and Semgrep in CI
+
+**Note:** Playwright E2E tests are optimized for local development and should be run with `npm run test:e2e` before merging. They require a local dev server and have timing dependencies that work best in a local environment.
 
 ## 🎮 Navigation
 
