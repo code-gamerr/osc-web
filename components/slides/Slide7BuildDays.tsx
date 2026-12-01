@@ -202,7 +202,7 @@ export default function Slide7BuildDays({ onNextSlide }: Slide7BuildDaysProps) {
                 marginLeft: "8px",
               }}
             >
-              week-{steps[active].week} // {steps[active].tag}
+              week-{steps[active].week} {'//'} {steps[active].tag}
             </span>
           </div>
 

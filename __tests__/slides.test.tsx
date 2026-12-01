@@ -113,9 +113,8 @@ describe('Slide Components - Rendering', () => {
 
   describe('Responsive Design', () => {
     it('hero slide uses clamp for responsive font sizing', () => {
-      const { container } = render(<Slide1Hero />);
+      render(<Slide1Hero />);
       const bigNumber = screen.getByText(/\$1,000,000/);
-      const styles = window.getComputedStyle(bigNumber);
       expect(bigNumber).toBeInTheDocument();
     });
 
